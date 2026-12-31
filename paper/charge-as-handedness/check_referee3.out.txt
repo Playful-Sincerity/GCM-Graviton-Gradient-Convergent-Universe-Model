@@ -1,0 +1,8 @@
+1. helicity density: a*b*(x**2 + y**2 + 4)*exp(-x**2)*exp(-y**2)*exp(-z**2)
+   at the origin: 4*a*b ; toroidal speed there: [0, 0, 0]
+2. curl of (v.grad)v, which is zero for a steady constant-density Euler flow:
+    x : -2*y*z*(a**2 + b**2*x**2 + b**2*y**2 + b**2*z**2 - 7*b**2)*exp(-x**2)*exp(-y**2)*exp(-z**2)
+    y : 2*x*z*(a**2 + b**2*x**2 + b**2*y**2 + b**2*z**2 - 7*b**2)*exp(-x**2)*exp(-y**2)*exp(-z**2)
+    z : 0
+3. if core cost goes as |Q| R and field cost as Q^2/R: least energy = 2*sqrt(A)*sqrt(B)*Q**(3/2)
+   two halves far apart / one whole: sqrt(2)/2

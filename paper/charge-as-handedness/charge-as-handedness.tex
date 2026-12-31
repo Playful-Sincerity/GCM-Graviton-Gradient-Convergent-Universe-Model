@@ -1,0 +1,688 @@
+% Build: tectonic -o build charge-as-handedness.tex   (from this folder)
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{decorations.markings,arrows.meta,calc}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Electric charge as the handedness of a doubly circulating torus},pdfauthor={Wisdom Happy}}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{postulate}{Postulate}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\vw}{\boldsymbol{\omega}}
+\newcommand{\vL}{\mathbf{L}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\nr}{$^{\dagger}$}
+
+% One cross-section of a "magnetic" torus. #1 = sign of toroidal circulation a, #2 = sign of poloidal circulation b.
+\newcommand{\toruspanel}[4]{%
+\begin{tikzpicture}[scale=0.9,>={Stealth[length=5pt,width=4pt]}]
+  \begin{scope}
+    \clip (-2.75,-2.05) rectangle (2.75,2.05);
+    \foreach \c in {1.06,1.22,1.5,2.0,3.0,5.5}{
+      \pgfmathsetmacro{\r}{sqrt(\c*\c-1)}
+      \ifnum#2>0
+        \draw[line width=0.4pt,postaction={decorate},decoration={markings,mark=at position 0.07 with {\arrow{>}},mark=at position 0.5 with {\arrow{>}}}]
+          (\c,0) ++(180:\r) arc (180:-180:\r);
+        \draw[line width=0.4pt,postaction={decorate},decoration={markings,mark=at position 0.07 with {\arrow{>}},mark=at position 0.5 with {\arrow{>}}}]
+          (-\c,0) ++(0:\r) arc (0:360:\r);
+      \else
+        \draw[line width=0.4pt,postaction={decorate},decoration={markings,mark=at position 0.07 with {\arrow{>}},mark=at position 0.5 with {\arrow{>}}}]
+          (\c,0) ++(180:\r) arc (180:540:\r);
+        \draw[line width=0.4pt,postaction={decorate},decoration={markings,mark=at position 0.07 with {\arrow{>}},mark=at position 0.5 with {\arrow{>}}}]
+          (-\c,0) ++(0:\r) arc (0:-360:\r);
+      \fi}
+    \ifnum#2>0
+      \draw[line width=0.4pt,postaction={decorate},decoration={markings,mark=at position 0.3 with {\arrow{>}},mark=at position 0.8 with {\arrow{>}}}] (0,-2.05)--(0,2.05);
+    \else
+      \draw[line width=0.4pt,postaction={decorate},decoration={markings,mark=at position 0.3 with {\arrow{>}},mark=at position 0.8 with {\arrow{>}}}] (0,2.05)--(0,-2.05);
+    \fi
+  \end{scope}
+  \foreach \s in {-1,1}{
+    \draw[fill=white,line width=0.7pt] (\s,0) circle (0.17);}
+  \ifnum#1>0
+    \draw[line width=0.6pt] (1,0)++(45:0.17)--++(225:0.34) (1,0)++(135:0.17)--++(315:0.34);
+    \fill (-1,0) circle (0.055);
+  \else
+    \draw[line width=0.6pt] (-1,0)++(45:0.17)--++(225:0.34) (-1,0)++(135:0.17)--++(315:0.34);
+    \fill (1,0) circle (0.055);
+  \fi
+  \draw[line width=0.3pt] (-2.75,-2.05) rectangle (2.75,2.05);
+  \node[font=\small] at (0,-2.42) {#3};
+  \node[font=\small] at (0,-2.9) {#4};
+\end{tikzpicture}}
+
+\title{\bfseries Electric charge as the handedness of a doubly circulating torus of space:\\[2pt]
+a proposal, four partial checks, and the obstructions}
+\author{Wisdom Happy\\[2pt]{\small Playful Sincerity Research}}
+\date{{\small Working paper, 30 December 2026; revised 31 December 2026. Not peer reviewed.\\
+Prepared with AI research assistance (Claude and Codex sessions); see Author contributions.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We ask whether electric charge can be a geometric property of space alone, with no charged substance
+added. The proposal is that a particle is a torus of space carrying two circulations, one around its axis
+(toroidal) and one through its hole (poloidal), and that its charge is the handedness of the pair: the
+helicity $H=\int \vv\cdot(\nabla\times\vv)\,\dd V$, which for the test configuration studied here is
+proportional to the product $ab$ of the two circulation strengths.
+We report four checks. (i)~General relativity does contain twists of space and time, but a survey of stationary solutions finds none whose
+distant field acts as electric charge, so the proposal needs one rule beyond it.
+(ii)~The helicity is odd under reversal of either circulation and even under reversal of both, so, like
+charge, it is independent of spin direction. It is also odd under reflection, whereas electric charge
+is conventionally even; the identification is therefore admissible only if the reflection of the model is the
+combined operation CP.
+(iii)~\emph{If} the helicity density is postulated to be the source of a radial field, the enclosed flux
+saturates at $H$ and two such objects interact as $1/d^{2}$, like signs repelling.
+(iv)~With the flux held fixed, the standard collapse of a gradient-energy lump is halted at a radius where core and
+field energies are equal.
+We then state what stands in the way. A twist produced by smooth displacement has zero net flux through any
+closed surface; helicity is quadratic and does not add when two flows superpose; nothing here quantises the
+charge or fixes its unit; and the mass scale comes out near $10^{21}$ electron masses when gravitational stiffness is used.
+Nothing in this paper derives charge, mass or gravity. The paper's purpose is to state the proposal precisely enough
+that its two decisive tests are clear.
+\end{abstract}
+
+\section{Introduction}
+
+The idea that charge might be a feature of the geometry of space, and not a substance placed in it, is old.
+Larmor made the electron a centre of twist in a rotationally elastic medium~\cite{larmor}; Kaluza and Klein
+obtained Maxwell's equations from gravity in five dimensions, with charge as momentum around a closed
+direction~\cite{kaluza,klein}; Misner and Wheeler obtained ``charge without charge'' from field lines threading
+a handle in space~\cite{mw}. Each of these reproduces part of the form of electromagnetism. None accounts for
+the size of the elementary charge together with the mass of the electron.
+
+This paper records a new attempt in that tradition and tests it as far as one day's work allowed. The
+starting point is a physical picture due to the author:
+\begin{quote}\small
+``charge is a property of the relation between the rotational and poloidal cycling'' of a torus of space, and
+``the twist extending into the space around it is the field.''
+\end{quote}
+The picture attaches charge to the \emph{relation} between two circulations, not to either one. That is its
+main attraction: a single circulation defines an axis, and an axis reverses when the object is turned over,
+whereas the charge of an electron does not depend on which way its spin points.
+
+Our contribution is to turn the picture into a definite mathematical statement (Sec.~\ref{sec:proposal}),
+check four consequences by symbolic and numerical computation (Sec.~\ref{sec:results}), and set out the
+obstructions plainly (Sec.~\ref{sec:obstructions}). The main findings are summarised in
+Table~\ref{tab:status}. In brief: the sign is independent of orientation, as charge is, at the price of reading reflection as CP; the inverse-square force follows only once
+a source rule is postulated; and two obstructions, closure and additivity, must be removed before the
+proposal can be called a model of charge. Section~\ref{sec:conclusion} states the two tests that would decide it.
+
+A note on scope. The original aim was to obtain charge from general relativity with nothing added. The first
+result (Sec.~\ref{sec:gr}) is that relativity has twists, but none of those surveyed reaches outward as charge does, so the proposal as it stands is general relativity
+\emph{plus} a rule that each point of space carries a local twist. We use $c$ throughout for the limiting
+causal speed.
+
+\begin{table}[t]
+\centering\small
+\caption{Status of each link in the argument. ``Computed'' means verified here by a script whose prediction
+was committed to version control before the result. ``Assumed'' means put in by hand.}
+\label{tab:status}
+\begin{tabular}{@{}p{0.50\linewidth}p{0.15\linewidth}p{0.27\linewidth}@{}}
+\toprule
+Statement & Status & Where\\
+\midrule
+A twist already in general relativity has the distant field of a charge & None found & Sec.~\ref{sec:gr}\\
+Helicity is independent of orientation, and odd under reflection & Computed & Sec.~\ref{sec:sign}, Fig.~\ref{fig:tori}\\
+Helicity density is the source of a radial field & Assumed & Postulate~\ref{post:source}\\
+Given that, flux $=H$ and force $\propto 1/d^{2}$, like signs repel & Computed & Sec.~\ref{sec:coulomb}, Fig.~\ref{fig:coulomb}\\
+Fixed flux gives a stable radius, energies shared equally & Computed & Sec.~\ref{sec:size}, Fig.~\ref{fig:energy}\\
+The twist has nonzero flux through a far sphere & Open & Sec.~\ref{sec:closure}\\
+Charges of superposed objects add & Fails for superposed flows & Sec.~\ref{sec:additivity}, Fig.~\ref{fig:additivity}\\
+Reflection of the model is CP, not P & Required; open & Sec.~\ref{sec:sign}\\
+Charge is quantised with a universal unit & Open & Sec.~\ref{sec:quant}\\
+The object is stable against splitting & Not shown; fragments are cheaper & Sec.~\ref{sec:split}\\
+The test flow is a solution of some dynamics & Not shown & Sec.~\ref{sec:dynamics}\\
+Electron mass & Not obtained & Sec.~\ref{sec:mass}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The proposal}\label{sec:proposal}
+
+\subsection{A torus with two circulations}
+Consider a localised, axisymmetric flow $\vv=a\,\vv_{T}+b\,\vv_{P}$, where $\vv_{T}$ circulates around the
+symmetry axis (toroidal) and $\vv_{P}$ circulates through the hole and back around the outside (poloidal),
+as in the field of a current ring. The configuration has the topology of the field in a magnetically confined
+torus: field lines wind on nested toroidal surfaces, and the ratio $a/b$ sets their pitch.
+For explicit computation we use the smooth test flow
+\begin{equation}
+\vv_{T}=(-y,\;x,\;0)\,g,\qquad \vv_{P}=\bigl(xz,\;yz,\;2-x^{2}-y^{2}\bigr)\,g,\qquad g=e^{-r^{2}/2},
+\label{eq:flow}
+\end{equation}
+for which $\nabla\cdot\vv_{P}=0$. The Gaussian envelope is a convenience, not part of the proposal.
+
+\subsection{Charge as helicity}
+The helicity of a flow,
+\begin{equation}
+H=\int \vv\cdot\vw\;\dd V,\qquad \vw=\nabla\times\vv ,
+\label{eq:H}
+\end{equation}
+measures the linking of its vortex lines~\cite{moffatt} and is conserved in an ideal fluid. For the
+flow~\eqref{eq:flow} we find
+\begin{equation}
+H=5\pi^{3/2}\,a\,b .
+\label{eq:Hab}
+\end{equation}
+The proposal is that the charge of the object is proportional to $H$. Helicity is one measure with the
+required sign structure; it was chosen for that reason and is not the only one, and the numerical factor
+in Eq.~\eqref{eq:Hab} depends on the shape of the flow.
+
+Two features of this choice should be kept in view. The helicity density of the flow~\eqref{eq:flow} is
+\begin{equation}
+\vv\cdot\vw=ab\,(4+x^{2}+y^{2})\,e^{-r^{2}},
+\label{eq:hdens}
+\end{equation}
+which is largest on the axis, in the hole of the torus, where the toroidal velocity vanishes: on this measure
+the charge sits where the tube is not. And $H$ scales with the strengths of the circulations: increasing both
+by $10\%$ leaves every field line where it was and raises $H$ by $21\%$. A quantity meant to express the
+\emph{relation} between two circulations should arguably not depend on their strengths, which points towards a
+topological measure (Sec.~\ref{sec:quant}).
+
+\subsection{The field as the twist continued outward}
+In the author's picture the electric field is not a second entity sourced by the torus; it is the same twist,
+continued into the surrounding space, with every point of space twisting locally and handing its twist to its
+neighbours. Formalising this requires three assumptions, which we state as postulates.
+
+\begin{postulate}[local twist]\label{post:local}
+Each point of space carries a local twist and transmits it to neighbouring points. This is additional to general
+relativity, in which a local rotation of a point costs nothing.
+\end{postulate}
+\begin{postulate}[source rule]\label{post:source}
+The twist field $\vL$ outside the torus is sourced by the helicity density:
+\begin{equation}
+\nabla\cdot\vL=\lambda\,\vv\cdot\vw .
+\label{eq:source}
+\end{equation}
+\end{postulate}
+\begin{postulate}[stiffness]\label{post:stiff}
+Space resists twist with an energy density $\tfrac12 K|\vL|^{2}$, where $K$ has the dimensions of force
+when $\vL$ is the gradient of an angle.
+\end{postulate}
+
+The constant $\lambda$ in Eq.~\eqref{eq:source} is not decoration. The flux of an angle gradient has the
+dimension of length, whereas a helicity that is unchanged by rescaling the object (Sec.~\ref{sec:size}) carries
+none; $\lambda$ must therefore supply a length. This is the unit of charge, and with it the size scale of the
+object, entering by hand. The computations below set $\lambda=1$ and $K=1$.
+
+Postulate~\ref{post:source} carries most of the weight of what follows, and Sec.~\ref{sec:closure} shows that
+it cannot hold if $\vL$ arises from a smooth displacement of space. We keep it as an explicit assumption in
+order to see what it would buy.
+
+\begin{figure}[t]
+\centering
+\toruspanel{1}{1}{(a) original}{$a>0,\ b>0:\quad H>0$}\hfill
+\toruspanel{-1}{-1}{(b) turned over}{$a<0,\ b<0:\quad H>0$}\hfill
+\toruspanel{1}{-1}{(c) mirror image}{$a>0,\ b<0:\quad H<0$}
+\caption{Cross-section through the axis of the torus. Closed curves are lines of the poloidal circulation,
+which pass through the hole and return outside, as do the field lines of a current ring. The small circles
+mark the tube; $\otimes$ and $\odot$ show the toroidal circulation going into and out of the page.
+(a)~Reference configuration. (b)~The same object rotated by $\pi$ about a horizontal axis: both circulations
+reverse and the helicity is unchanged. (c)~Reflection in the plane of the ring: one circulation reverses and
+the helicity changes sign. A charge identified with $H$ is therefore independent of orientation, as electric charge is, and odd under reflection, as electric charge conventionally is not (Sec.~\ref{sec:sign}).}
+\label{fig:tori}
+\end{figure}
+
+\section{Results}\label{sec:results}
+
+\subsection{General relativity has twists, but none found acts as charge at a distance}\label{sec:gr}
+General relativity is not without twist: a spinning body drags space around it, and time itself can be twisted.
+The question here is narrower, namely whether any such twist looks from far away like an electric charge.
+
+Far from a stationary isolated body, the vacuum Einstein equations leave three kinds of parameter: mass, angular
+momentum, and a gravitomagnetic (NUT) twist of time. Mass has one sign. Angular momentum is a dipole with
+no net flux. The NUT parameter has two signs, but like signs are reported to attract~\cite{lbnz}. None behaves
+as charge. This part of the work is a survey from the literature and from memory, not a proof.
+
+A weak-field calculation makes the contrast concrete. Writing the metric with a small off-diagonal
+term, once as a tilt $\mathbf a$ of time into space and once as a tilt $A$ of an added compact spatial direction, we find
+at lowest order that the two enter the equation for the Newtonian potential $\Phi$ with opposite signs:
+\begin{equation}
+\nabla^{2}\Phi=-\tfrac12\,|\nabla\times\mathbf a|^{2}\quad\text{(tilt of time)},\qquad
+\nabla^{2}\Phi=+\tfrac12\,|\nabla A|^{2}\quad\text{(tilt of a compact direction)} .
+\label{eq:signs}
+\end{equation}
+In the second case the first-order field equation for $A$ is Laplace's equation: Maxwell's vacuum equation
+emerges and is not assumed, which is Kaluza's result~\cite{kaluza}. The coefficient $+\tfrac12$ becomes
+$+\tfrac14$ when the size of the compact direction is allowed to vary. Both sources in
+Eq.~\eqref{eq:signs} are quadratic, so they are unchanged when the handedness of one body is reversed;
+they do not by themselves decide between attraction and repulsion.
+
+A symmetry argument sharpens this for the torus itself. Consider a steady torus that is the same all the way round
+its axis. Reversing $t$ and the azimuth $\phi$ together leaves its toroidal circulation as it was and reverses the
+poloidal one, so it carries the torus into its partner of opposite $H$. By the circularity theorem of
+Papapetrou~\cite{papa,bm}, a stationary, axisymmetric vacuum region has a metric that is unchanged by exactly
+this reversal, provided one point of the region satisfies the circularity condition; points on the axis do so
+automatically. Outside any sphere that encloses the torus, the torus and its partner therefore have the \emph{same}
+metric. In general relativity alone, a steady and axisymmetric torus may carry a handedness, but no measurement
+confined to the region beyond such a sphere shows which.
+
+Nearer in, the conclusion is only local. The exterior of a torus is not simply connected: a loop that passes through
+the hole and closes outside cannot be shrunk away. The mixed terms can be removed in each patch but may leave a
+nonzero integral around such a loop, of opposite sign for the partner. In the weak-field limit we expect that they
+do. Let $\dot M$ be the mass per unit time that circulates poloidally, crossing a cut from the centre of the tube to its
+inner edge. It acts as the current in a toroidal solenoid: the
+gravitomagnetic field is confined to the tube, but its potential has a nonzero circulation around it. For a thin
+tube of cross-section $S$ and ring radius $R_{0}$, light sent through the hole and back in the two senses would
+differ in arrival time by about
+\begin{equation}
+|\Delta t|\simeq\frac{16\,G\dot M S}{c^{4}R_{0}},
+\label{eq:loop}
+\end{equation}
+with equality when the flow is carried at the surface of the tube, a smaller coefficient when it is spread through the
+tube, and a sign set by the poloidal circulation. This is the gravitational analogue of the Aharonov--Bohm arrangement.
+Together with the frame dragging of the spin it would reveal the handedness, but only to a probe threading the
+hole; it is not a distant field. The circularity theorem is quoted from a recent account. Its application here and
+the estimate~\eqref{eq:loop} are our own, made by hand, and should be checked by a specialist. Neither covers tori
+that vary in time or are not axisymmetric.
+
+The conclusion we draw is limited. It is not that relativity forbids the twists of this proposal, nor that a closed
+twist cannot be what charge \emph{is}. It is that the outward field, by which charge is known, has not been found
+there and in the steady symmetric case is absent beyond an enclosing sphere. Something must be added to carry the handedness outward: a compact
+direction (the Kaluza--Klein route) or a local twist of each point (Postulate~\ref{post:local}).
+
+\subsection{Helicity is independent of orientation, and odd under reflection}\label{sec:sign}
+From Eq.~\eqref{eq:Hab}, verified symbolically for the flow~\eqref{eq:flow}:
+\begin{enumerate}
+\item $H$ vanishes if either circulation is absent. Charge requires both.
+\item $H\to-H$ under $a\to-a$ or under $b\to-b$.
+\item $H\to H$ under $(a,b)\to(-a,-b)$. Rotating the torus by $\pi$ about an axis in its plane reverses both
+circulations, so $H$ does not depend on orientation [Fig.~\ref{fig:tori}(b)].
+\item $H\to-H$ under reflection. For this flow, reflection in the plane of the ring is identical, point for
+point, to $b\to-b$, and reflection in a plane containing the axis is identical to $a\to-a$ [Fig.~\ref{fig:tori}(c)].
+\end{enumerate}
+Property~3 matches electric charge and is what a single circulation cannot provide. So does behaviour under
+time reversal: both $\vv$ and $\vw$ change sign, so $H$ is even, as charge is. Property~4 does not match the
+standard assignment. Electric charge is a scalar under spatial reflection P and is reversed only by charge
+conjugation C; helicity is a pseudoscalar. Identifying the two therefore requires that the mirror image of a
+particle be its antiparticle, that is, that the reflection of the model be the combined operation CP, the
+symmetry proposed by Landau~\cite{landau}. Within electromagnetism alone this is a relabelling, since the
+theory is invariant under P and C separately and the electric field may consistently be taken as axial. It
+ceases to be a relabelling once the weak interaction is included, which violates P maximally and CP slightly
+(Sec.~\ref{sec:parity}). Property~4 is thus a constraint that the proposal must meet and not a point in its favour.
+A separate computation with a static radial (hedgehog) configuration confirms that the flux of an axial
+field through a sphere changes sign under reflection, as $H$ does, whereas the flux of a polar field does not.
+
+When the toroidal circulation is an irrotational vortex, the helicity reduces to twice the product of the two
+circulations, $H=2\,\Gamma_{T}\Gamma_{P}$. This is a known identity; a numerical ``check'' of it in an earlier
+draft was a ratio of a quantity with itself and has been withdrawn (Appendix~\ref{app:errors}).
+
+\subsection{Given the source rule, Coulomb's law follows}\label{sec:coulomb}
+Assume Postulate~\ref{post:source}. A divergence condition alone does not fix $\vL$, since any curl may be
+added to it; we take the solution of least energy $\tfrac12K\!\int|\vL|^{2}\dd V$ that vanishes at infinity, which
+is curl-free and is the gradient of a potential, as in electrostatics. For a single object~\eqref{eq:flow} the flux of $\vL$ through a sphere of
+radius $r$ rises monotonically and saturates at $H$ (Fig.~\ref{fig:coulomb}, left). At large distance the
+field is that of a point source of strength $H$, plus a quadrupole whose coefficient is $-1/10$ of the monopole's.
+
+For two objects, each keeping its own flow and with only the fields $\vL$ superposed, the interaction
+energy $U(d)$ approaches $H^{2}/4\pi d$ in units with $K=1$ (Fig.~\ref{fig:coulomb}, right). The force between separations $8$ and $16$
+falls as $d^{-1.99}$ end-on and $d^{-2.01}$ side by side. Like signs repel; reversing $b$ on one object changes the sign of $U$
+exactly. The residual has the $d^{-3}$ form expected from the quadrupole, with the predicted coefficients.
+
+These results are what one must get once Eq.~\eqref{eq:source} is granted: a field with a scalar source obeys
+Gauss's law, and the force can be read from the Maxwell stress on the mid-plane, where no field line crosses
+between like sources and all cross between opposite ones. We verified this separately for eight point
+sources, obtaining agreement with the sum of pair forces to $0.012\%$. The computation therefore shows
+that the proposal is consistent with the form of electrostatics, and it shows nothing about why helicity
+would be the source. The quadrupole is a possible difficulty: none is observed for the electron, although a spin-$\tfrac12$ state
+cannot exhibit one in any case, so the objection would bite only on a classical reading of the shape.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth,height=5.2cm,xlabel={sphere radius $r$},ylabel={enclosed flux $/\,H$},
+  xmin=0,xmax=6,ymin=0,ymax=1.1,tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[black,dashed,domain=0:6] {1};
+\addplot[black,mark=*,mark size=1.4pt,smooth] coordinates
+ {(0,0)(0.5,0.0665)(1,0.3722)(1.5,0.7342)(2,0.9319)(3,0.9991)(4,1.0)(6,1.0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth,height=5.2cm,xlabel={separation $d$},ylabel={$U\,d\,/\,(H^{2}/4\pi)$},
+  xmin=0,xmax=17,ymin=0.6,ymax=1.08,tick label style={font=\footnotesize},label style={font=\small},
+  legend style={font=\footnotesize,at={(0.97,0.05)},anchor=south east,draw=none}]
+\addplot[black,dashed,domain=0:17,forget plot] {1};
+\addplot[black,mark=*,mark size=1.4pt] coordinates
+ {(1,0.6452)(2,0.9193)(3,0.9764)(4,0.9877)(6,0.9945)(8,0.9969)(12,0.9986)(16,0.9992)};
+\addlegendentry{end-on}
+\addplot[black,mark=o,mark size=1.6pt] coordinates
+ {(1,0.6550)(2,0.9504)(3,1.0051)(4,1.0061)(6,1.0028)(8,1.0016)(12,1.0007)(16,1.0004)};
+\addlegendentry{side by side}
+\end{axis}
+\end{tikzpicture}
+\caption{Consequences of the source rule, Eq.~\eqref{eq:source}, for the test flow~\eqref{eq:flow}.
+Left: flux of the twist field through a sphere of radius $r$; it saturates at the helicity $H$.
+Right: interaction energy of two like objects multiplied by their separation, normalised to the
+Coulomb value. Both orientations approach $1$, with the $d^{-2}$ deviation expected from the quadrupole moment.
+Lengths are in units of the Gaussian width.}
+\label{fig:coulomb}
+\end{figure}
+
+\subsection{A fixed flux halts collapse and shares the energy equally}\label{sec:size}
+A localised configuration whose energy is purely quadratic in gradients has no stable size in three
+dimensions (Derrick's theorem~\cite{derrick}). We confirm this for the present case: scaling a twist pattern
+to half its size halves its energy, and halves its far field with it. The flow~\eqref{eq:flow} also loses energy in
+proportion to its size; what it retains under scaling is its helicity.
+
+If, however, the flux $4\pi q$ through every enclosing sphere is held fixed, so that the field is $q/r^{2}$, the energy of the field outside
+radius $R$ is $2\pi Kq^{2}/R$, and the total takes the form
+\begin{equation}
+E(R)=A\,R+\frac{B}{R},\qquad R_{0}=\sqrt{B/A},\qquad E(R_{0})=2\sqrt{AB},
+\label{eq:derrick}
+\end{equation}
+with a minimum at which the core and field terms are equal (Fig.~\ref{fig:energy}). If the helicity were
+the conserved flux, one conserved quantity would supply both the charge and the stabilisation. That
+identification is exactly Postulate~\ref{post:source} and remains open.
+
+Two cautions apply. First, inserting the measured charge and mass of the electron gives $R_{0}=2.818$~fm,
+the classical electron radius, and $K=14.5$~N. These are the inputs rewritten and are not predictions.
+Second, the result depends on what is taken to cost energy. If neighbouring points are charged for
+\emph{differences} of twist, the exterior energy of a hedgehog falls as $R^{-3}$ and the equal sharing is lost.
+
+\subsection{Stability against rescaling is not stability against splitting}\label{sec:split}
+Equation~\eqref{eq:derrick} tests one deformation only. Suppose the charge $Q\propto ab$ may take any value. The
+core energy is quadratic in the flow and so proportional to $|Q|$, while the field energy is proportional to
+$Q^{2}$: $E(R,Q)=A|Q|R+BQ^{2}/R$, with minimum $E_{\min}=2\sqrt{AB}\,|Q|^{3/2}$. Then two well-separated halves cost
+\begin{equation}
+2\,E_{\min}(Q/2)=E_{\min}(Q)/\sqrt2 ,
+\end{equation}
+and $N$ fragments cost $E_{\min}/\sqrt N$. Under these assumptions the separated fragments always have lower energy: there is an energetic incentive to
+divide. This compares minima only. It supplies no path, no barrier and no law of evolution, so the object could
+be metastable, or another conserved quantity could forbid the division; and it is conditional on the form of the
+core energy, which the proposal does not yet fix. A smallest unit of charge would close this particular
+channel. The calculation does not show that quantisation is necessary or sufficient for stability, but it
+ties the two questions together.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.56\linewidth,height=5.4cm,xlabel={size $R/R_{0}$},ylabel={energy $/\,E(R_{0})$},
+  xmin=0,xmax=3,ymin=0,ymax=2.9,tick label style={font=\footnotesize},label style={font=\small},
+  legend style={font=\footnotesize,at={(0.98,0.97)},anchor=north east,draw=none}]
+\addplot[black,thick,domain=0.2:3,samples=80] {0.5*(x+1/x)}; \addlegendentry{total, flux fixed}
+\addplot[black,dashed,domain=0:3] {0.5*x}; \addlegendentry{core term $AR$ (collapses alone)}
+\addplot[black,dotted,thick,domain=0.2:3,samples=80] {0.5/x}; \addlegendentry{field term $B/R$}
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(1,1)};
+\end{axis}
+\end{tikzpicture}
+\caption{Energy against size, Eq.~\eqref{eq:derrick}. With gradient energy alone the configuration shrinks
+without limit (dashed). A fixed flux adds a term that grows on shrinking (dotted), giving a minimum at which
+the two contributions are equal.}
+\label{fig:energy}
+\end{figure}
+
+\section{Obstructions}\label{sec:obstructions}
+
+\subsection{Closure: a smooth twist has no net flux}\label{sec:closure}
+This is the central difficulty.
+\begin{proposition}
+If the twist field is the curl of a displacement field, $\vL=\nabla\times\mathbf u$, and $\mathbf u$ is smooth
+on a closed surface $S$, then the flux of $\vL$ through $S$ vanishes.
+\end{proposition}
+\begin{proof}
+By Stokes' theorem the flux through $S$ equals the circulation of $\mathbf u$ around the boundary of $S$, and a
+closed surface has no boundary.
+\end{proof}
+The statement needs smoothness only on the surface, not inside it. A defect hidden within the torus therefore
+does not help: to carry flux to a distant sphere, a seam would have to reach that sphere.
+A torus whose circulations close smoothly is therefore neutral at a distance, as earlier work on this
+project found directly, and the force between two such objects falls as $d^{-4}$ and not $d^{-2}$.
+This rules out a closed twist as being itself the electric field. It does not rule out a closed twist whose
+handedness is the charge, with the outward field still to be accounted for. For
+Postulate~\ref{post:source} to hold, either each point twists independently of the displacement of its
+neighbours, so that $\vL$ is not a curl, or a seam extends to infinity. The author's reading
+is the former. Which holds, for a stated rule of local twist, can be settled analytically and is the first
+thing to do.
+
+A reader of the first version pointed to where the answer probably lies; we record it as recalled topology,
+not yet worked through here. If each point carries a full rotation, no protected charge exists on a distant
+sphere, since $\pi_{2}(SO(3))=0$. If each point carries a directed axis, an integer wrapping number exists,
+since $\pi_{2}(S^{2})=\mathbb Z$; it is additive and independent of orientation, and it is close to Faber's
+model~\cite{faber}. Two cautions apply. The first statement excludes a \emph{protected} winding; whether the
+field equations of a frame medium nevertheless permit a net flux is a separate, dynamical question. And a
+directed axis with nonzero wrapping number on a sphere cannot be continued smoothly as a unit axis through the
+ball inside, so the core must be singular or the axis must be allowed to shrink to zero there. Protected
+winding, dynamical flux and regularity of the core are three questions and should be kept apart. In the
+directed-axis case, however, the charge is the wrapping number and not the product $ab$. The
+integer analogue of $ab$ is the Hopf number of a twisted ring~\cite{fn}, the product of its two windings, and
+an isolated ring of that kind has no net flux. If this is right, the two-circulation torus describes a
+conserved, quantised property of a particle but not its electric charge. Test~1 of
+Sec.~\ref{sec:conclusion} should be read as deciding this fork.
+
+Follow-up work on this project (session \texttt{1177c9f6}), by hand and not yet independently checked, finds that a
+twist lying only in space closes under every rule tried unless something further is put in, whereas a twist
+between a spatial direction and time need not close. The second case is the known structure of electromagnetism,
+assumed and not derived, and the charge it carries is not the handedness of the two spatial circulations.
+
+\subsection{Additivity: helicity is quadratic}\label{sec:additivity}
+Electric charge is exactly additive. Helicity is quadratic in the flow, so when two flows are superposed the
+total contains a cross term. For two copies of~\eqref{eq:flow} displaced by $d$ along the axis,
+\begin{equation}
+\frac{H_{\text{total}}}{H}=2\pm\frac{10-d^{2}}{5}\,e^{-d^{2}/4},
+\label{eq:cross}
+\end{equation}
+with the upper sign for like orientation and the lower for one object turned over. At full overlap this gives
+$4$ and $0$ where additivity requires $2$ (Fig.~\ref{fig:additivity}). The results of
+Sec.~\ref{sec:coulomb} avoided this by assuming that each object keeps its own flow and only the fields
+$\vL$ add. A model must explain why flows do not superpose, or replace helicity by a measure that is linear in the number of objects.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.56\linewidth,height=5.4cm,xlabel={separation $d$},ylabel={$H_{\text{total}}/H$},
+  xmin=0,xmax=6.2,ymin=-0.2,ymax=4.3,tick label style={font=\footnotesize},label style={font=\small},
+  legend style={font=\footnotesize,at={(0.98,0.97)},anchor=north east,draw=none}]
+\addplot[black,dashed,domain=0:6.2,forget plot] {2};
+\addplot[black,domain=0:6.2,samples=90,forget plot] {2+(10-x^2)/5*exp(-x^2/4)};
+\addplot[black,domain=0:6.2,samples=90,forget plot] {2-(10-x^2)/5*exp(-x^2/4)};
+\addplot[only marks,mark=*,mark size=1.5pt] coordinates {(0,4)(1,3.4018)(2,2.4415)(3,2.0211)(4,1.9780)(5,1.9942)(6,1.9994)};
+\addlegendentry{like orientation}
+\addplot[only marks,mark=o,mark size=1.7pt] coordinates {(0,0)(1,0.5982)(2,1.5585)(3,1.9789)(4,2.0220)(5,2.0058)(6,2.0006)};
+\addlegendentry{one turned over}
+\node[font=\footnotesize,anchor=west] at (axis cs:3.6,2.28) {additive value};
+\end{axis}
+\end{tikzpicture}
+\caption{Total helicity of two superposed flows of the same charge sign, in units of the helicity of one,
+against their separation along the axis. Points are computed values; curves are Eq.~\eqref{eq:cross}. Exact additivity
+(dashed) is recovered only when the flows do not overlap.}
+\label{fig:additivity}
+\end{figure}
+
+\subsection{No dynamics: the test flow is not a solution of anything}\label{sec:dynamics}
+The flow~\eqref{eq:flow} is prescribed, not obtained from an equation of motion. As a steady
+constant-density Euler flow it would need $\nabla\times[(\vv\cdot\nabla)\vv]=0$, whereas we find
+\begin{equation}
+\nabla\times[(\vv\cdot\nabla)\vv]=2z\,\bigl[a^{2}+b^{2}(r^{2}-7)\bigr]e^{-r^{2}}\,(-y,\;x,\;0)\neq0 .
+\end{equation}
+Pressure alone cannot hold it. The proposal says what the torus looks like and not what keeps it turning.
+Ideally one local law would both sustain the circulation and determine the response of the surrounding space;
+at present these are two separate constructions joined by Postulate~\ref{post:source}. The same gap underlies
+Sec.~\ref{sec:additivity}: what fails there is linear superposition of flows, and whether the true evolution of
+two objects conserves total helicity cannot be asked until there is a law of evolution.
+
+A related generalisation of Proposition~1: if $\vL$ were any smooth \emph{local} function of $\vv$ and finitely
+many of its derivatives, vanishing with them, then for a flow with a Gaussian envelope $r^{2}|\vL|\to0$ and the
+distant flux is zero. A long-range field therefore requires the surrounding space to have degrees of freedom
+of its own, obeying a local differential law, or a configuration that is not localised, or a defect.
+
+\subsection{Quantisation and universality}\label{sec:quant}
+$H$ would be an integer multiple of a unit if both circulations were quantised. Nothing here quantises them or fixes
+the unit; the fine-structure constant is not obtained. A helix that closes on a torus selects integer winding
+numbers but leaves the size free. The proton and the electron have charges equal to very high precision
+despite a mass ratio of 1836, and fractional charges are not addressed.
+
+\subsection{The mass scale}\label{sec:mass}
+Any account that uses only $e$, $G$ and $c$ meets one dimensionless number, which may be written
+\begin{equation}
+\frac{G m_{e}^{2}}{e^{2}/4\pi\varepsilon_{0}}=2.40\times10^{-43},\qquad
+\sqrt{\frac{\alpha\hbar c}{G}}=2.04\times10^{21}\,m_{e},\qquad
+\frac{G m_{e}^{2}}{2\hbar c}=8.8\times10^{-46}.
+\label{eq:scale}
+\end{equation}
+These are one fact in three forms. In Kaluza--Klein theory the lightest charged state has mass
+$1.02\times10^{21}\,m_{e}$~\cite{klein,ravndal}. In the present proposal, taking $K$ to be the stiffness of
+gravity, $c^{4}/G$ up to a numerical factor, Eq.~\eqref{eq:derrick} gives a mass of order $10^{21}\,m_{e}$
+again. To obtain the electron, the twist stiffness must be between $8\times10^{42}$ and $1\times10^{45}$ times
+softer than $c^{4}/G$ (or $3\times10^{41}$ to $5\times10^{43}$ times softer than $c^{4}/8\pi G$;
+$K=14.5$~N from the charge balance, or $0.106$~N if the size is set by spin at
+the reduced Compton wavelength, 386~fm). The two length scales, 2.8~fm and 386~fm, are not reconciled,
+and the electron, muon and proton would each need a different stiffness. Reproducing the
+number~\eqref{eq:scale} is not evidence for or against the proposal, since it is built from the same constants.
+
+\subsection{Spin, the magnetic moment, parity and size}\label{sec:parity}
+We note four further difficulties without resolving them.
+(a)~The Kaluza--Klein charged state has gyromagnetic ratio $g=2-v^{2}$, equal to $1$ at full
+charge~\cite{gw}. A separate mechanical estimate, in which a constituent moving at $c$ is held on a ring by a
+static tension, gives equal sharing of energy and $g=2$, in line with Ohanian's account of spin as circulating
+energy~\cite{ohanian}; but it assumes the law of the tension, and it needs the charge to circulate, whereas
+charge-as-helicity is a static property of shape.
+(b)~The proposal needs reflection to act as CP (Sec.~\ref{sec:sign}) and offers no separate operation P.
+CP is observed to be slightly violated~\cite{ccft}, so the geometric rule itself, or the space it acts in,
+would have to be handed; and a second, independent handedness would be needed to distinguish left- and
+right-handed electrons.
+(c)~Scattering shows no electron structure down to about $10^{-18}$~m, far below either length above.
+(d)~A space whose points have a stiffness and pass twist along resembles a medium with a rest frame,
+which Lorentz invariance constrains severely.
+
+\section{Relation to previous work}\label{sec:prior}
+Most elements of the picture have precedents. Maxwell's molecular vortices fill space with rotating
+cells that pass motion to their neighbours~\cite{maxwell}. MacCullagh's medium resists only
+rotation~\cite{maccullagh}, and Larmor placed electrons in it as centres of radial twist, describing negative
+ones as mirror images of positive ones~\cite{larmor}; the axial character of the field and the role of
+reflection in Sec.~\ref{sec:sign} are therefore Larmor's. Faber's model gives each point of space a rotational
+degree of freedom and obtains the electron as a topological soliton, with charge a topological number that is not the
+handedness~\cite{faber}. Kelvin made atoms of knotted vortex rings~\cite{kelvin}. Ra\~nada and Trueba obtained
+a charge unit of about $3.3\,e$ from linked field lines~\cite{ranada}, and knotted light is neutral and
+disperses~\cite{irvine}, which is the closure problem of Sec.~\ref{sec:closure} in another setting. Several
+authors have modelled the electron as a ring or torus~\cite{parson,jehle,wvdm}. Sciama related $G$ to the
+distribution of distant matter~\cite{sciama}, which the author also proposes.
+
+What may be new is the specific identification of the sign of charge with the helicity of the two
+circulations of a torus, and the observation that this makes charge independent of spin direction. We did not
+find it stated, but the search was limited, and the works of Jehle and Parson, which come closest, have not
+been read in full. This version is posted to
+date the proposal, not to claim that it is the first of its kind.
+
+\section{Conclusion}\label{sec:conclusion}
+The proposal assigns charge to the handedness of a torus with two circulations. Its sign is independent of orientation,
+which is its strongest feature, and odd under reflection, which commits it to reading reflection as CP. Granted a rule that makes helicity the source of a field, electrostatics
+follows, and a fixed flux stabilises the object with energy shared equally between core and field. That rule is
+assumed. Against it stand a simple theorem (a smooth twist has no net flux) and the non-additivity of helicity.
+
+Behind both lies a prior question, put by one reader: if space itself circulates, what is rotated relative
+to what? The answer fixes the degrees of freedom of a point, and with them the mathematics.
+
+Two tests would decide the matter.
+\begin{enumerate}
+\item \emph{Closure, analytically.} For one explicitly stated rule of local twist, determine whether the flux
+through a distant sphere can be nonzero. If it cannot, the proposal fails as it stands, and that would be a clean
+negative result.
+\item \emph{One model, numerically.} With a single definition of the twist and of its energy, and with no
+inverse-square field and no source rule inserted, compute the far field of one object and the force on a
+second whose handedness alone is reversed. Success requires a flux independent of the object's size, a
+$1/d^{2}$ force that changes sign with handedness, and charges that add.
+\end{enumerate}
+If both succeeded, the form of electrostatics would follow from the proposal together with
+Postulate~\ref{post:local}. That would be a toy model of charge, with the electron's mass still unexplained.
+
+\section*{Methods and reproducibility}
+All computations are short Python scripts using symbolic algebra (SymPy) and direct summation on grids; each
+runs in seconds. For every script a numbered prediction was committed to version control before the result.
+The commit order is verifiable, but some intervals were about a minute and many predictions were of known
+results, so this guards against slips and is not a test of the proposal. All eight scripts were rerun
+independently for this paper and reproduced their recorded outputs; 31 numerical values from the
+analytical estimates were recomputed separately and agree. The checks do not share a single
+definition of ``twist'': it is a flow in Secs.~\ref{sec:sign}--\ref{sec:coulomb}, a gradient of an angle in
+Sec.~\ref{sec:size}, and a prescribed field in the stress computation. Unifying them is test~2 above.
+A record of how far each cited source was read accompanies the paper (\texttt{SOURCES.md}), with one of the check
+scripts. The remaining scripts, the claim-by-claim ledger and the working note are kept in the project's records.
+
+\section*{Author contributions and acknowledgements}
+The physical picture, including the two-circulation torus, charge as the relation between the circulations,
+the field as the twist continued outward, and the role of reflection, is due to W.H. The calculations, scripts,
+literature checks and the drafting of this paper were carried out by AI research sessions (Claude,
+Anthropic) working with W.H., several paired with a second model (Codex) acting as an independent checker.
+The principal computations are from session \texttt{61ca8e95}; the spin and magnetic-moment estimates from
+\texttt{374fab6f}; the stabilisation tests and the additivity control were proposed by the Codex checkers; the
+earlier torus work and prior-art lists are from \texttt{54d5e4f3}; this paper was written by
+\texttt{b48759a6}. About two thirds of the errors recorded during the work (Appendix~\ref{app:errors}) were caught by the
+Codex checkers. Three outside readings of the first version were supplied by the author; at least one appears to be the output of an AI
+model, and none should be counted as review by a physicist. Their computable claims were recomputed and incorporated: the dimensional constant in Eq.~\eqref{eq:source}, the strengthened Proposition~1,
+the topological fork of Sec.~\ref{sec:closure}, and Secs.~\ref{sec:split} and~\ref{sec:dynamics} are due to
+them. The work has not been through formal peer review.
+
+\appendix
+\section{Assumptions}\label{app:assume}
+In addition to Postulates~\ref{post:local}--\ref{post:stiff}: that the helicity is the flux through distant
+spheres, and the size of one unit; that the fields of two objects add while their flows do not mix
+(Sec.~\ref{sec:coulomb}); inverse-square fields in the stress computation; the compact direction in
+Eq.~\eqref{eq:signs}; the fixed flux in Eq.~\eqref{eq:derrick}; the shape of the test flow~\eqref{eq:flow}; and,
+in the spin estimates, the tension law, motion at $c$, spin $\tfrac12$, and that the charge circulates.
+
+\section{Errors found during the work}\label{app:errors}
+About forty errors were made and corrected during the day; the full list, with who caught each, is in the
+working note. Those that bear on the claims above are these.
+\begin{itemize}
+\item A numerical ``verification'' that the vortex helicity equals the product of circulations printed
+$1.00000$ because it divided a quantity by itself. The identity stands analytically; the check is withdrawn.
+\item A two-body attraction or repulsion was at first inferred from the quadratic sources in
+Eq.~\eqref{eq:signs}, which cannot distinguish handedness.
+\item The first version gave the stiffness range with two conventions for the gravitational stiffness mixed,
+called an absolute quadrupole coefficient a relative one, wrote the flux as $q$ where it is $4\pi q$, and gave the
+source rule no dimensional constant. Found by an outside reading and confirmed here.
+\item Earlier versions said that general relativity ``does not supply the twist''. It has twists; what was not found is
+one that acts as charge at a distance. The author pointed this out.
+\item A first version of this paper said the helicity ``has the discrete symmetries of charge''. Electric charge
+is even under reflection and helicity is odd; the claim was narrowed after a check by the Codex reviewer.
+\item It was first claimed that helicity survives reflection, then that it therefore cannot be the electric
+sign. Both were wrong; the resolution is Sec.~\ref{sec:sign}, item~4.
+\item A proposed explanation of the weakness of gravity appeared to succeed within a factor of two because
+the gravitational constant was already contained in its input.
+\item One prediction failed outright: the helicity enclosed within a growing sphere overshoots to $1.17$ of
+its final value for a ball-shaped flow. Three parts of the predictions for Sec.~\ref{sec:coulomb} also missed,
+among them a predicted higher multipole that is absent.
+\item A phrase attributed to the author in earlier project documents (``passed along, not carried'') was an
+AI session's wording of the author's choice.
+\end{itemize}
+
+\section*{Note on sources}
+References were opened and checked on 30 December 2026 by AI assistants, not by the author in person. Those
+marked \nr{} were not consulted in the original: they are cited from a later account, an abstract, or memory, as
+detailed in \texttt{SOURCES.md}. They should be read in full before this paper is submitted anywhere.
+
+\begin{thebibliography}{99}\small
+\bibitem{larmor} J.~Larmor, ``A dynamical theory of the electric and luminiferous medium,'' Part~I, Phil.\ Trans.\ R.\ Soc.\ A \textbf{185}, 719 (1894)\nr; see S.~Bordoni, Centaurus \textbf{53}, 31 (2011).
+\bibitem{kaluza} T.~Kaluza, Sitzungsber.\ Preuss.\ Akad.\ Wiss.\ 966 (1921); English translation, arXiv:1803.08616.
+\bibitem{klein} O.~Klein, Z.\ Phys.\ \textbf{37}, 895 (1926)\nr; Nature \textbf{118}, 516 (1926)\nr.
+\bibitem{mw} C.~W.~Misner and J.~A.~Wheeler, ``Classical physics as geometry,'' Ann.\ Phys.\ \textbf{2}, 525 (1957).
+\bibitem{moffatt} H.~K.~Moffatt, ``The degree of knottedness of tangled vortex lines,'' J.\ Fluid Mech.\ \textbf{35}, 117 (1969)\nr.
+\bibitem{lbnz} D.~Lynden-Bell and M.~Nouri-Zonoz, ``Classical monopoles: Newton, NUT space, gravomagnetic lensing, and atomic spectra,'' Rev.\ Mod.\ Phys.\ \textbf{70}, 427 (1998); arXiv:gr-qc/9612049.
+\bibitem{papa} A.~Papapetrou, Ann.\ Inst.\ H.~Poincar\'e A \textbf{4}, 83 (1966)\nr.
+\bibitem{bm} E.~Babichev and J.~Mazza, ``Properties of general stationary axisymmetric spacetimes: circularity and beyond,'' JCAP \textbf{10} (2025) 011; arXiv:2505.08880.
+\bibitem{landau} L.~D.~Landau, ``Conservation laws in weak interactions,'' Sov.\ Phys.\ JETP \textbf{5}, 336 (1957).
+\bibitem{derrick} G.~H.~Derrick, J.\ Math.\ Phys.\ \textbf{5}, 1252 (1964)\nr.
+\bibitem{ravndal} F.~Ravndal, ``Oskar Klein and the fifth dimension,'' arXiv:1309.4113.
+\bibitem{gw} G.~W.~Gibbons and D.~L.~Wiltshire, Ann.\ Phys.\ \textbf{167}, 201 (1986)\nr; see M.~J.~Duff, J.~T.~Liu and J.~Rahmfeld, arXiv:hep-th/9801072.
+\bibitem{ohanian} H.~C.~Ohanian, ``What is spin?'', Am.\ J.\ Phys.\ \textbf{54}, 500 (1986).
+\bibitem{ccft} J.~H.~Christenson, J.~W.~Cronin, V.~L.~Fitch and R.~Turlay, Phys.\ Rev.\ Lett.\ \textbf{13}, 138 (1964)\nr.
+\bibitem{maxwell} J.~C.~Maxwell, ``On physical lines of force,'' Phil.\ Mag.\ \textbf{21}, \textbf{23} (1861--62).
+\bibitem{maccullagh} J.~MacCullagh, Trans.\ R.\ Irish Acad.\ \textbf{21}, 17 (1848; read 1839)\nr.
+\bibitem{faber} M.~Faber, arXiv:1707.03196 (2017); arXiv:2201.13262 (2022)\nr.
+\bibitem{kelvin} W.~Thomson, ``On vortex atoms,'' Proc.\ R.\ Soc.\ Edinburgh \textbf{6}, 94 (1867).
+\bibitem{ranada} A.~F.~Ra\~nada and J.~L.~Trueba, Phys.\ Lett.\ B \textbf{422}, 196 (1998); arXiv:hep-th/9802166.
+\bibitem{irvine} W.~T.~M.~Irvine and D.~Bouwmeester, Nature Phys.\ \textbf{4}, 716 (2008).
+\bibitem{parson} A.~L.~Parson, ``A magneton theory of the structure of the atom,'' Smithsonian Misc.\ Coll.\ \textbf{65}, no.~11 (1915)\nr.
+\bibitem{jehle} H.~Jehle, Phys.\ Rev.\ D \textbf{6}, 441 (1972)\nr; \textbf{11}, 2147 (1975)\nr.
+\bibitem{wvdm} J.~G.~Williamson and M.~B.~van der Mark, Ann.\ Fond.\ Louis de Broglie \textbf{22}, 133 (1997)\nr.
+\bibitem{fn} L.~Faddeev and A.~J.~Niemi, ``Stable knot-like structures in classical field theory,'' Nature \textbf{387}, 58 (1997)\nr.
+\bibitem{sciama} D.~W.~Sciama, ``On the origin of inertia,'' Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{113}, 34 (1953).
+\end{thebibliography}
+\end{document}
